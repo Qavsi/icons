@@ -7,6 +7,7 @@ Item {
     property real size: 0
     property color color: "transparent"
     property bool filled: false
+    property int weight: Font.Normal
     property var appearance: null
     property int status: Image.Null
     implicitWidth: Number.isFinite(size) ? Math.max(0, size) : 0

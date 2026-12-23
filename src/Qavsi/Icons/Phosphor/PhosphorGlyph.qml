@@ -8,7 +8,7 @@ import Qavsi.Icons.Phosphor
 IconGlyph {
     id: root
     // Phosphor has no filled bold icon, so the filled state wins over the weight.
-    readonly property bool bold: !filled && typeof appearance?.weight === "number" && appearance.weight >= 600
+    readonly property bool bold: !filled && weight >= Font.DemiBold
     readonly property bool fallbackWeight: bold && !PhosphorIcons.boldFamily.length
     readonly property int requestedRenderType: appearance?.renderType === Text.QtRendering
         || appearance?.renderType === Text.NativeRendering || appearance?.renderType === Text.CurveRendering

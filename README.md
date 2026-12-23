@@ -102,11 +102,11 @@ import Qavsi.Icons
 import Qavsi.Icons.Phosphor
 
 AppIcon { name: "phosphor:check-circle"; size: 20; color: "green"; filled: true }
-AppIcon { name: "phosphor:caret-down"; size: 16; color: "black"; appearance: ({ weight: 700 }) }
+AppIcon { name: "phosphor:caret-down"; size: 16; color: "black"; weight: Font.Bold }
 ```
 
-`filled` selects Phosphor's fill style. A numeric `appearance.weight` of 600 or
-more selects its bold style. Phosphor has no filled bold icon, so `filled` wins.
+`filled` selects Phosphor's fill style. A `weight` of `Font.DemiBold` or more
+selects its bold style. Phosphor has no filled bold icon, so `filled` wins.
 Names are the 1530 names of the Phosphor web package, without a style suffix:
 `check-circle`, not `check-circle-fill`.
 
@@ -120,8 +120,8 @@ once per name. The thin, light and duotone styles are not included.
 Material uses clean static instances at the default 400/24/GRAD0 and
 FILL0/1. Fractional FILL and custom axes use the variable font when included. This keeps CurveRendering on RHI and QtRendering on software. The application selects the assets it embeds.
 
-For a lighter or heavier icon weight, add `VARIABLE` and set `appearance.weight`
-(for example `350`). On Linux (FreeType) the variable font renders every inner
+For a lighter or heavier icon weight, add `VARIABLE` and set `weight` on the
+AppIcon (for example `350`). A Material `appearance.weight` wins over it. On Linux (FreeType) the variable font renders every inner
 detail, and at wght400 it matches the static instance pixel for pixel. On macOS,
 Qt's default CoreText font engine can drop small inner contours of the variable
 font at small sizes, such as the "i" in `info` at 20 px; the static instances are

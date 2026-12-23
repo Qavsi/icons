@@ -29,7 +29,7 @@ import Qavsi.Icons.Phosphor
 Window {
     width: 64; height: 64; visible: true
     AppIcon { objectName: "packaged"; name: "phosphor:plus"; size: 48; color: "black" }
-    AppIcon { objectName: "bold"; name: "phosphor:arrow-up"; size: 48; color: "black"; appearance: ({ weight: 700 }) }
+    AppIcon { objectName: "bold"; name: "phosphor:arrow-up"; size: 48; color: "black"; weight: Font.Bold }
     AppIcon { objectName: "absent"; name: "phosphor:trash"; size: 48; color: "black" }
 })", QUrl());
     std::unique_ptr<QObject> window(component.create());

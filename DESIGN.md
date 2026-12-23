@@ -2,7 +2,7 @@
 
 Core is design-system independent. Size and color are explicit caller inputs;
 there are no semantic colors, typography tokens, theme selection or selected
-state decisions. AppIcon(name,source,size,color,filled,appearance) routes exact
+state decisions. AppIcon(name,source,size,color,filled,weight,appearance) routes exact
 package:icon names. AppIcon and glyph renderers are decorative to accessibility.
 Controls own accessible names and user input.
 
@@ -22,8 +22,8 @@ are outside this bridge's current contract.
 
 Phosphor owns its catalog and three upstream static fonts: regular, fill and
 bold. One catalog serves all three, because their names and codepoints are
-identical. The caller's filled state selects fill, and a numeric
-appearance.weight of 600 or more selects bold; fill wins, since upstream has no
+identical. The caller's filled state selects fill, and a weight of
+Font.DemiBold or more selects bold; fill wins, since upstream has no
 filled bold style. There are no axes, so no instances are generated and source
 bytes are unchanged. Applications call
 `qavsi_icons_add_phosphor_fonts(target ICONS names... [BOLD])` or use `ALL`.
@@ -43,8 +43,11 @@ relocated package consumption. This first slice does not include SF/FA or a
 general remote-image loader, icon aliases, FILL animation or icon theme API.
 
 Appearance is an opaque provider-specific value: a QtObject supports live property
-bindings; replace a plain JS map as a whole to notify changes. Core does not
-declare font fields. Material validates finite numeric axis values and bounds.
+bindings; replace a plain JS map as a whole to notify changes. Core declares
+only what several icon sets share: size, color, filled and weight (a Font.Weight).
+Each provider maps a shared property to its nearest style, and names are never
+translated between sets. Anything one set alone understands, such as grade, stays
+in appearance; a Material appearance.weight wins over weight. Material validates finite numeric axis values and bounds.
 
 Native fallback retains one tinted QImage, rasterized in GUI-thread polish.
 Render-thread paint only reads that image. Source/name/color/geometry/window/DPR
