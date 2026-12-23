@@ -3,9 +3,13 @@ if(EXISTS "${SOURCE}/cmake/QavsiIconsFonts.cmake")
 else()
     set(project_source "${TEST_SOURCE}")
 endif()
+set(provider MATERIAL)
+if(MODE STREQUAL "phosphor")
+    set(provider PHOSPHOR)
+endif()
 execute_process(COMMAND "${CMAKE_COMMAND}" -S "${project_source}" -B "${BINARY}" -G "${GENERATOR}"
     "-DCMAKE_PREFIX_PATH=${PREFIX}" "-DPython3_EXECUTABLE=${PYTHON}"
-    "-DBUILD_SHARED_LIBS=${SHARED}" "-DQAVSI_ICONS_TEST_MATERIAL=ON" "-DQAVSI_ICONS_TEST_MODE=${MODE}"
+    "-DBUILD_SHARED_LIBS=${SHARED}" "-DQAVSI_ICONS_TEST_${provider}=ON" "-DQAVSI_ICONS_TEST_MODE=${MODE}"
     RESULT_VARIABLE result)
 if(result)
     message(FATAL_ERROR "Font mode configure failed: ${result}")

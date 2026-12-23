@@ -16,3 +16,8 @@ overlapping contours are merged, and family names are changed to avoid font
 cache collisions. `fonts/instances.json` records the source and derived hashes.
 FontTools and skia-pathops are asset-generation tools only; their code is not
 linked into or required by Qavsi Icons.
+
+The optional Phosphor provider bundles the unmodified Phosphor, Phosphor-Fill and
+Phosphor-Bold fonts from `@phosphor-icons/web` 2.1.2, MIT, Copyright (c) 2020-2021
+Phosphor Icons, and a name catalog derived from its metadata. The license and
+SHA-256 source provenance accompany the fonts and are installed with Phosphor only.

@@ -16,6 +16,9 @@ AppIcon {
 }
 ```
 
+The Phosphor provider works the same way: `import Qavsi.Icons.Phosphor` and
+`name: "phosphor:gear-six"`. See [Phosphor](#phosphor).
+
 Material3 style owns the selected/FILL policy; AppIcon forwards only the
 requested state. A generic appearance object/map may provide provider-specific
 weight/grade/opticalSize/renderType. Material defaults are 400/0/24/CurveRendering;
@@ -26,9 +29,9 @@ The Material catalog and licenses ship with the provider; applications package f
 There are no font-family or token defaults in Core.
 
 Source: add_subdirectory(path/to/icons icons), link QavsiIcons::Core and the
-optional QavsiIcons::Material. Installed: find_package(QavsiIcons 0.2 CONFIG
+optional QavsiIcons::Material or QavsiIcons::Phosphor. Installed: find_package(QavsiIcons 0.2 CONFIG
 REQUIRED COMPONENTS Core Material), then the same targets/imports. Core-only
-build: QAVSI_ICONS_BUILD_MATERIAL=OFF. No network fetch is needed.
+build: QAVSI_ICONS_BUILD_MATERIAL=OFF and QAVSI_ICONS_BUILD_PHOSPHOR=OFF. No network fetch is needed.
 
 For static modules with FetchContent, limit the variable to the dependency:
 
@@ -87,13 +90,38 @@ Tests and remaining limits are recorded in DESIGN.md. No SF/FontAwesome
 provider, mapping table, downloading, control wrapper or global QIcon theme
 mutation is included in this slice.
 
+### Phosphor
+
+```cmake
+target_link_libraries(myapp PRIVATE QavsiIcons::Core QavsiIcons::Phosphor)
+qavsi_icons_add_phosphor_fonts(myapp ICONS plus trash gear-six BOLD)
+```
+
+```qml
+import Qavsi.Icons
+import Qavsi.Icons.Phosphor
+
+AppIcon { name: "phosphor:check-circle"; size: 20; color: "green"; filled: true }
+AppIcon { name: "phosphor:caret-down"; size: 16; color: "black"; weight: Font.Bold }
+```
+
+`filled` selects Phosphor's fill style. A `weight` of `Font.DemiBold` or more
+selects its bold style. Phosphor has no filled bold icon, so `filled` wins.
+Names are the 1530 names of the Phosphor web package, without a style suffix:
+`check-circle`, not `check-circle-fill`.
+
+`qavsi_icons_add_phosphor_fonts` takes `ICONS names...` or `ALL`, under the same
+rules as the Material function. It packages the regular and fill fonts. Add
+`BOLD` for the bold font; without it, bold icons use the regular font and warn
+once per name. The thin, light and duotone styles are not included.
+
 ### Material static instances
 
 Material uses clean static instances at the default 400/24/GRAD0 and
 FILL0/1. Fractional FILL and custom axes use the variable font when included. This keeps CurveRendering on RHI and QtRendering on software. The application selects the assets it embeds.
 
-For a lighter or heavier icon weight, add `VARIABLE` and set `appearance.weight`
-(for example `350`). On Linux (FreeType) the variable font renders every inner
+For a lighter or heavier icon weight, add `VARIABLE` and set `weight` on the
+AppIcon (for example `350`). A Material `appearance.weight` wins over it. On Linux (FreeType) the variable font renders every inner
 detail, and at wght400 it matches the static instance pixel for pixel. On macOS,
 Qt's default CoreText font engine can drop small inner contours of the variable
 font at small sizes, such as the "i" in `info` at 20 px; the static instances are

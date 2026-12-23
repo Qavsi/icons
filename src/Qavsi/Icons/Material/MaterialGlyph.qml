@@ -11,10 +11,10 @@ IconGlyph {
         return typeof value === "number" && Number.isFinite(value) ? Math.max(minimum, Math.min(maximum, value)) : fallback
     }
     readonly property real fill: finiteBound(appearance?.axes?.FILL, filled ? 1 : 0, 0, 1)
-    readonly property int weight: finiteBound(appearance?.weight, 400, 100, 700)
+    readonly property int effectiveWeight: finiteBound(appearance?.weight, finiteBound(weight, 400, 100, 700), 100, 700)
     readonly property real opticalSize: finiteBound(appearance?.opticalSize, 24, 20, 48)
     readonly property int grade: finiteBound(appearance?.grade, 0, -50, 200)
-    readonly property bool defaultAxes: weight === 400 && opticalSize === 24 && grade === 0
+    readonly property bool defaultAxes: effectiveWeight === 400 && opticalSize === 24 && grade === 0
     readonly property bool needsVariable: !defaultAxes || (fill !== 0 && fill !== 1)
     readonly property bool fallbackAxes: needsVariable && !MaterialSymbols.family.length
     readonly property real effectiveFill: fallbackAxes ? Math.round(fill) : fill
@@ -41,8 +41,8 @@ IconGlyph {
         color: root.color
         font.family: root.family
         font.pixelSize: root.finiteBound(root.size, 1, 1, 4096)
-        font.weight: root.fallbackAxes ? 400 : root.weight
-        font.variableAxes: ({ "FILL": root.effectiveFill, "wght": root.fallbackAxes ? 400 : root.weight,
+        font.weight: root.fallbackAxes ? 400 : root.effectiveWeight
+        font.variableAxes: ({ "FILL": root.effectiveFill, "wght": root.fallbackAxes ? 400 : root.effectiveWeight,
             "opsz": root.fallbackAxes ? 24 : root.opticalSize, "GRAD": root.fallbackAxes ? 0 : root.grade })
         renderType: root.GraphicsInfo.api === GraphicsInfo.Software && root.requestedRenderType === Text.CurveRendering
             ? Text.QtRendering : root.requestedRenderType

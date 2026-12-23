@@ -10,6 +10,7 @@ Item {
     required property real size
     required property color color
     property bool filled: false
+    property int weight: Font.Normal
     property var appearance: null
     readonly property int separator: name.indexOf(":")
     readonly property string packageName: separator > 0 ? name.substring(0, separator) : ""
@@ -35,6 +36,7 @@ Item {
             size: Qt.binding(() => root.size),
             color: Qt.binding(() => root.color),
             filled: Qt.binding(() => root.filled),
+            weight: Qt.binding(() => root.weight),
             appearance: Qt.binding(() => root.appearance)
         })
     }
