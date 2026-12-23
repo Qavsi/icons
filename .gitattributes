@@ -1,2 +1,3 @@
 evidence/logs/** -whitespace
 src/Qavsi/Icons/Material/fonts/** -whitespace
+src/Qavsi/Icons/Phosphor/fonts/** -whitespace

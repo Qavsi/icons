@@ -414,6 +414,43 @@ int main(int argc, char **argv)
         expect(all, QStringLiteral("every catalog name resolves to a codepoint"));
     }
 #endif
+#ifdef QAVSI_ICONS_TEST_PHOSPHOR
+    auto phosphor = create(first, fixture(), {{"iconName", "phosphor:heart"},
+        {"fallbackSource", QUrl::fromLocalFile(fallbackPath)}});
+    if (!phosphor) return 2;
+    auto *phosphorIcon = subject(phosphor.get());
+    expect(status(phosphorIcon, 1), QStringLiteral("not-yet-imported Phosphor uses source fallback"));
+    auto phosphorImport = create(first, "import QtQml\nimport Qavsi.Icons.Phosphor\nQtObject {}");
+    expect(phosphorImport && packages(firstRegistry).contains(QStringLiteral("phosphor"))
+               && !packages(secondRegistry).contains(QStringLiteral("phosphor")),
+           QStringLiteral("importing Phosphor installs its renderer in the importing engine only"));
+    expect(QTest::qWaitFor([&] {
+        return phosphorIcon->findChild<QObject *>(QStringLiteral("qavsi.phosphor.glyph")) != nullptr;
+    }, 1500) && status(phosphorIcon, 1), QStringLiteral("late Phosphor registration reroutes an existing AppIcon"));
+    const auto regularHeart = capture(phosphor.get());
+    auto boldAppearance = create(first, "import QtQml\nQtObject { property var weight: 700 }");
+    if (!boldAppearance) return 2;
+    phosphor->setProperty("iconAppearance", QVariant::fromValue(boldAppearance.get()));
+    const auto boldHeart = capture(phosphor.get());
+    expect(alphaPixels(regularHeart) > 0 && alphaPixels(boldHeart) > alphaPixels(regularHeart),
+           QStringLiteral("a bold weight draws the thicker Phosphor icon"));
+    phosphor->setProperty("iconFilled", true);
+    const auto filledHeart = capture(phosphor.get());
+    expect(alphaPixels(filledHeart) > alphaPixels(boldHeart) && solidHeartBody(filledHeart),
+           QStringLiteral("the filled state wins over the weight and draws a solid heart"));
+    phosphor->setProperty("iconFilled", false);
+    boldAppearance->setProperty("weight", QStringLiteral("bold"));
+    expect(differentPixels(capture(phosphor.get()), regularHeart) == 0,
+           QStringLiteral("a non-numeric weight keeps the regular Phosphor icon"));
+    phosphor->setProperty("iconSize", 0);
+    expect(alphaPixels(capture(phosphor.get())) == 0, QStringLiteral("zero-size Phosphor glyph paints no ink"));
+    auto wrongName = create(first, fixture(), {{"iconName", "phosphor:heart-fill"}});
+    expect(wrongName && status(subject(wrongName.get()), 3),
+           QStringLiteral("a style suffix is not part of a Phosphor icon name"));
+    auto *phosphorIcons = first.singletonInstance<QObject *>("Qavsi.Icons.Phosphor", "PhosphorIcons");
+    expect(phosphorIcons && phosphorIcons->property("glyphCount").toInt() == 1530,
+           QStringLiteral("every name of the Phosphor catalog has a glyph in the font"));
+#endif
     second.reset();
     expect(secondRegistry.isNull() && packages(firstRegistry).contains(QStringLiteral("test")),
            QStringLiteral("destroying one engine cleans its registry without invalidating another"));

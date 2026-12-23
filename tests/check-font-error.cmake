@@ -9,12 +9,14 @@ if(CASE STREQUAL "missing_fonttools")
     set(test_python "${BINARY}/empty-venv/bin/python")
 endif()
 execute_process(COMMAND "${CMAKE_COMMAND}" -S "${SOURCE}" -B "${BINARY}"
-    "-DQAVSI_SOURCE=${QAVSI_SOURCE}" "-DCASE=${CASE}" "-DTEST_PYTHON=${test_python}"
+    "-DQAVSI_SOURCE=${QAVSI_SOURCE}" "-DCASE=${CASE}" "-DINVALID_ICON=${INVALID_ICON}" "-DTEST_PYTHON=${test_python}"
     RESULT_VARIABLE result OUTPUT_VARIABLE out ERROR_VARIABLE err)
 if(CASE STREQUAL "missing_fonttools")
     set(expected "ICONS needs Python 3 with fontTools")
 elseif(CASE STREQUAL "duplicate")
     set(expected "only once")
+elseif(CASE STREQUAL "phosphor")
+    set(expected "Unknown Phosphor icon")
 else()
     set(expected "final executable")
 endif()

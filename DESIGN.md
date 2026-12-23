@@ -20,10 +20,19 @@ resolve through the AppIcon caller's QQmlContext, not the helper module or proce
 working directory. Remote sources
 are outside this bridge's current contract.
 
+Phosphor owns its catalog and three upstream static fonts: regular, fill and
+bold. One catalog serves all three, because their names and codepoints are
+identical. The caller's filled state selects fill, and a numeric
+appearance.weight of 600 or more selects bold; fill wins, since upstream has no
+filled bold style. There are no axes, so no instances are generated and source
+bytes are unchanged. Applications call
+`qavsi_icons_add_phosphor_fonts(target ICONS names... [BOLD])` or use `ALL`.
+Without BOLD, a bold request draws the regular icon with one warning per name.
+
 Provider registration is engine-local via the standard QQmlEngine plugin
 lifecycle, never a process-global QObject registry. Identical registration is
 idempotent; a namespace collision or qt/image override fails. Late imports
-notify existing icons after provider module initialization. Optional Material
+notify existing icons after provider module initialization. Each optional provider
 is excluded completely from a Core-only build/install, including font assets.
 The only process-global state is Qt's immutable bundled font registration.
 
