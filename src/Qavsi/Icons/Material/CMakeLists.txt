@@ -14,7 +14,7 @@ qt_add_qml_module(${module_target}
         fonts/instances.json
         fonts/LICENSE fonts/provenance.json
     OUTPUT_TARGETS module_auxiliary_targets)
-include("${PROJECT_SOURCE_DIR}/cmake/Qt68StaticProvider.cmake")
+include("${PROJECT_SOURCE_DIR}/cmake/StaticPluginWorkaround.cmake")
 target_sources(${module_target}Plugin PRIVATE materialplugin.cpp)
 target_link_libraries(${module_target}Plugin PRIVATE QavsiIcons::Core)
 target_include_directories(${module_target}Plugin PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
